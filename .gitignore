@@ -1,0 +1,36 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Data & Test environment dynamic files
+data/test_environment/
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+data/test_environment/*
+!data/test_environment/.gitkeep
+
+# Model artifacts if generated dynamically (keep directory structure)
+ml/model/*.joblib
+!ml/model/.gitkeep
+
+# Logs
+logs/
+*.log
+
+# Pytest & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+data/*.db-shm
+data/*.db-wal

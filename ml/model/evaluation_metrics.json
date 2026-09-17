@@ -1,0 +1,30 @@
+{
+  "accuracy": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1_score": 1.0,
+  "roc_auc": 1.0,
+  "confusion_matrix": [
+    [
+      500,
+      0
+    ],
+    [
+      0,
+      500
+    ]
+  ],
+  "test_samples": 1000,
+  "feature_importances": {
+    "suspicious_extension_change_count": 0.35592295253376127,
+    "rename_count": 0.24113511758995007,
+    "modification_burst_score": 0.13791382664234764,
+    "files_modified_per_min": 0.12957909811080995,
+    "directory_spread": 0.06352063189539055,
+    "process_cpu_usage": 0.052915797016433,
+    "extension_diversity": 0.0170671882721206,
+    "files_deleted_per_min": 0.0017475459914159414,
+    "process_memory_usage": 0.00014943231513326588,
+    "files_created_per_min": 4.840963263768502e-05
+  }
+}

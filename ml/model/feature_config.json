@@ -1,0 +1,31 @@
+{
+  "model_type": "RandomForestClassifier",
+  "feature_columns": [
+    "files_modified_per_min",
+    "files_created_per_min",
+    "files_deleted_per_min",
+    "rename_count",
+    "extension_diversity",
+    "directory_spread",
+    "modification_burst_score",
+    "suspicious_extension_change_count",
+    "process_cpu_usage",
+    "process_memory_usage"
+  ],
+  "classes": [
+    "NORMAL",
+    "POTENTIAL_RANSOMWARE"
+  ],
+  "feature_importances": {
+    "suspicious_extension_change_count": 0.35592295253376127,
+    "rename_count": 0.24113511758995007,
+    "modification_burst_score": 0.13791382664234764,
+    "files_modified_per_min": 0.12957909811080995,
+    "directory_spread": 0.06352063189539055,
+    "process_cpu_usage": 0.052915797016433,
+    "extension_diversity": 0.0170671882721206,
+    "files_deleted_per_min": 0.0017475459914159414,
+    "process_memory_usage": 0.00014943231513326588,
+    "files_created_per_min": 4.840963263768502e-05
+  }
+}
