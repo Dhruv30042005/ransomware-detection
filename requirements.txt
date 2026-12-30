@@ -1,14 +1,25 @@
+# Integrated AI-Assisted Pre-Encryption Ransomware Detection (Python 3.12, macOS Apple Silicon)
+# Core Web & Dashboard
 fastapi>=0.115.0
 uvicorn[standard]>=0.30.0
 streamlit>=1.39.0
-scikit-learn>=1.5.0
-pandas>=2.2.0
-numpy>=2.0.0
-joblib>=1.4.0
+pydantic>=2.8.0
+requests>=2.32.0
+httpx>=0.27.0
+plotly>=5.24.0
+
+# Monitoring
 psutil>=6.0.0
 watchdog>=5.0.0
-plotly>=5.24.0
-pydantic>=2.8.0
+
+# Machine Learning & Deep Learning (Bi-LSTM + Random Forest)
+tensorflow==2.19.0
+numpy==2.1.3
+pandas==2.2.3
+scikit-learn==1.6.1
+joblib>=1.4.0
+matplotlib>=3.9.0
+seaborn>=0.13.0
+
+# Testing
 pytest>=8.0.0
-httpx>=0.27.0
-requests>=2.32.0

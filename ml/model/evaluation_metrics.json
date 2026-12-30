@@ -16,15 +16,15 @@
   ],
   "test_samples": 1000,
   "feature_importances": {
-    "suspicious_extension_change_count": 0.35592295253376127,
-    "rename_count": 0.24113511758995007,
-    "modification_burst_score": 0.13791382664234764,
-    "files_modified_per_min": 0.12957909811080995,
-    "directory_spread": 0.06352063189539055,
-    "process_cpu_usage": 0.052915797016433,
-    "extension_diversity": 0.0170671882721206,
-    "files_deleted_per_min": 0.0017475459914159414,
-    "process_memory_usage": 0.00014943231513326588,
-    "files_created_per_min": 4.840963263768502e-05
+    "suspicious_extension_change_count": 0.3453087006580234,
+    "rename_count": 0.25082237624388815,
+    "modification_burst_score": 0.13826057206623138,
+    "files_modified_per_min": 0.13171925681683982,
+    "directory_spread": 0.06273849388794239,
+    "process_cpu_usage": 0.05249593587920696,
+    "extension_diversity": 0.01704601088360323,
+    "files_deleted_per_min": 0.0012833371350757282,
+    "process_memory_usage": 0.00028933527836966526,
+    "files_created_per_min": 3.59811508192389e-05
   }
 }

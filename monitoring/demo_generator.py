@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 import logging
 from pathlib import Path
 import time
-from typing import Dict, List
+from typing import Any, Dict, List
 from config.config import TEST_ENV_DIR
 
 logger = logging.getLogger("ransomware_defense.demo_generator")

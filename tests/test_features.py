@@ -24,7 +24,8 @@ def test_feature_extractor_empty_events():
 def test_feature_extractor_burst_calculation():
     """Verify modification rate and burst score calculations."""
     extractor = BehavioralFeatureExtractor(window_seconds=10.0)
-    now = datetime.now(timezone.utc).timestamp()
+    # Use a deterministic timestamp so events do not randomly straddle a 2-second bucket boundary
+    now = 1_700_000_001.8
 
     events = [
         {"timestamp": now - 1.0, "event_type": "modified", "file_path": "/test/doc1.txt", "file_extension": ".txt"},
