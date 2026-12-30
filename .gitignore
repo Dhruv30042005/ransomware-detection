@@ -6,15 +6,26 @@ __pycache__/
 # Virtual environments
 venv/
 .venv/
+.venv312/
 env/
 
 # Data & Test environment dynamic files
 data/test_environment/
-data/*.db
-data/*.sqlite
-data/*.sqlite3
 data/test_environment/*
 !data/test_environment/.gitkeep
+
+# Local backups, env secrets & temp files
+*.bak
+*.backup
+*.tmp
+.env
+.env.*
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/*.db.backup
+data/*.sqlite
+data/*.sqlite3
 
 # Model artifacts if generated dynamically (keep directory structure)
 ml/model/*.joblib

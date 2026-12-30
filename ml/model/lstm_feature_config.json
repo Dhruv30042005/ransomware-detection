@@ -1,0 +1,37 @@
+{
+  "model_type": "BidirectionalLSTM",
+  "schema_name": "macos_native_10_feature_v1",
+  "feature_columns": [
+    "files_modified_per_min",
+    "files_created_per_min",
+    "files_deleted_per_min",
+    "rename_count",
+    "extension_diversity",
+    "directory_spread",
+    "modification_burst_score",
+    "suspicious_extension_change_count",
+    "process_cpu_usage",
+    "process_memory_usage"
+  ],
+  "n_features": 10,
+  "sequence_length": 20,
+  "step_size": 2,
+  "alert_threshold": 0.5,
+  "scaling": "StandardScaler (fit on training processes only)",
+  "classes": [
+    "NORMAL",
+    "POTENTIAL_RANSOMWARE"
+  ],
+  "excluded_windows_features": [
+    "registry_access_count",
+    "api_crypt_calls",
+    "api_file_calls",
+    "file_read_count",
+    "network_connections",
+    "process_creation_count"
+  ],
+  "deferred_features": {
+    "avg_write_entropy": "Omitted because safe non-encrypting demos write plaintext and idle windows have undefined entropy."
+  },
+  "trained_at_utc": "2026-12-30T10:16:21Z"
+}

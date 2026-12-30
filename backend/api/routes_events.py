@@ -90,10 +90,11 @@ def get_statistics():
 
 @router.post("/events/clear", response_model=GenericResponse)
 def clear_events():
-    """Reset demo events, detections, and reset risk gauge."""
+    """Reset demo events, detections, rolling LSTM windows, and risk gauge."""
     clear_demo_data()
     system_manager.event_collector.clear()
+    system_manager.detection_engine.reset_state()
     return GenericResponse(
         status="success",
-        message="Demo events and detection logs have been reset."
+        message="Demo events, detection logs, and rolling windows have been reset."
     )

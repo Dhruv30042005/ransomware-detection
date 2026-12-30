@@ -1,9 +1,10 @@
 """
 Unified Runner for AI-Assisted Pre-Encryption Ransomware Detection System.
-Provides simple CLI controls to train the model, run tests, or start the backend & dashboard.
+Automatically prefers the Python 3.12 TensorFlow-enabled venv (`.venv312`) if present.
 
 Usage:
-    python run.py train       # Generate synthetic data & train the Random Forest model
+    python run.py train       # Generate synthetic data & train Random Forest baseline
+    python run.py train-lstm  # Generate temporal 10-feature dataset & train Bi-LSTM + RF comparison
     python run.py test        # Run all automated test suites with pytest
     python run.py backend     # Start FastAPI REST API on http://127.0.0.1:8000
     python run.py dashboard   # Start Streamlit SOC dashboard on http://localhost:8501
@@ -11,85 +12,95 @@ Usage:
 """
 
 import argparse
-import os
 from pathlib import Path
 import subprocess
 import sys
 import time
 
 PROJECT_ROOT = Path(__file__).resolve().parent
-PYTHON_EXE = sys.executable
+
+
+def _resolve_python() -> str:
+    """Prefer `.venv312` (Python 3.12 + TensorFlow 2.19) when running outside it."""
+    venv312_py = PROJECT_ROOT / ".venv312" / "bin" / "python"
+    if venv312_py.exists() and Path(sys.executable).resolve() != venv312_py.resolve():
+        return str(venv312_py)
+    return sys.executable
+
+
+PYTHON_EXE = _resolve_python()
 
 
 def run_train():
-    """Train the machine learning model."""
-    print("=" * 60)
-    print("Training AI Pre-Encryption Ransomware Detection Model")
-    print("=" * 60)
-    script_path = PROJECT_ROOT / "ml" / "train_model.py"
-    cmd = [PYTHON_EXE, str(script_path)]
-    subprocess.run(cmd, check=True)
+    print("=" * 64)
+    print(f"Training Random Forest Baseline Model ({PYTHON_EXE})")
+    print("=" * 64)
+    subprocess.run([PYTHON_EXE, str(PROJECT_ROOT / "ml" / "train_model.py")], cwd=str(PROJECT_ROOT), check=True)
+
+
+def run_train_lstm():
+    print("=" * 64)
+    print(f"Training Integrated 10-Feature Bi-LSTM & RF Comparison ({PYTHON_EXE})")
+    print("=" * 64)
+    subprocess.run([PYTHON_EXE, str(PROJECT_ROOT / "ml" / "train_lstm.py")], cwd=str(PROJECT_ROOT), check=True)
 
 
 def run_tests():
-    """Execute pytest automated test suites."""
-    print("=" * 60)
-    print("Executing Automated Verification Tests")
-    print("=" * 60)
-    cmd = [PYTHON_EXE, "-m", "pytest", "tests", "-v"]
-    result = subprocess.run(cmd, cwd=str(PROJECT_ROOT))
+    print("=" * 64)
+    print(f"Executing Automated Verification Tests ({PYTHON_EXE})")
+    print("=" * 64)
+    result = subprocess.run([PYTHON_EXE, "-m", "pytest", "tests", "-v"], cwd=str(PROJECT_ROOT))
     sys.exit(result.returncode)
 
 
 def run_backend():
-    """Start FastAPI backend server."""
-    print("=" * 60)
-    print("Starting FastAPI Backend Server")
-    print("Swagger Documentation: http://127.0.0.1:8000/docs")
-    print("=" * 60)
-    cmd = [
-        PYTHON_EXE, "-m", "uvicorn", "backend.main:app",
-        "--host", "127.0.0.1",
-        "--port", "8000"
-    ]
-    subprocess.run(cmd, cwd=str(PROJECT_ROOT))
+    print("=" * 64)
+    print(f"Starting FastAPI Backend Server ({PYTHON_EXE})")
+    print("Swagger Documentation: http://localhost:8000/docs")
+    print("=" * 64)
+    subprocess.run(
+        [PYTHON_EXE, "-m", "uvicorn", "backend.main:app", "--host", "127.0.0.1", "--port", "8000"],
+        cwd=str(PROJECT_ROOT),
+    )
 
 
 def run_dashboard():
-    """Start Streamlit dashboard."""
-    print("=" * 60)
-    print("Starting Streamlit SOC Dashboard")
+    print("=" * 64)
+    print(f"Starting Streamlit SOC Dashboard ({PYTHON_EXE})")
     print("URL: http://localhost:8501")
-    print("=" * 60)
-    cmd = [
-        PYTHON_EXE, "-m", "streamlit", "run", "dashboard/app.py",
-        "--server.port", "8501",
-        "--server.headless", "true"
-    ]
-    subprocess.run(cmd, cwd=str(PROJECT_ROOT))
+    print("=" * 64)
+    subprocess.run(
+        [
+            PYTHON_EXE, "-m", "streamlit", "run", "dashboard/app.py",
+            "--server.address", "127.0.0.1",
+            "--server.port", "8501",
+            "--server.headless", "true",
+        ],
+        cwd=str(PROJECT_ROOT),
+    )
 
 
 def run_all():
-    """Launch both backend server and Streamlit dashboard concurrently."""
-    print("=" * 60)
-    print("Launching Full Defensive Ransomware Detection System")
-    print("FastAPI Backend:     http://127.0.0.1:8000 (Swagger: /docs)")
+    print("=" * 64)
+    print("Launching Integrated Bi-LSTM Ransomware Detection System")
+    print(f"Python Interpreter:  {PYTHON_EXE}")
+    print("FastAPI Backend:     http://localhost:8000 (Swagger: /docs)")
     print("Streamlit Dashboard: http://localhost:8501")
-    print("=" * 60)
+    print("=" * 64)
 
-    # 1. Start backend process
     backend_proc = subprocess.Popen(
         [PYTHON_EXE, "-m", "uvicorn", "backend.main:app", "--host", "127.0.0.1", "--port", "8000"],
-        cwd=str(PROJECT_ROOT)
+        cwd=str(PROJECT_ROOT),
     )
-
-    # Allow backend 1.5 seconds to initialize
-    time.sleep(1.5)
-
-    # 2. Start dashboard process
+    time.sleep(2.5)
     dashboard_proc = subprocess.Popen(
-        [PYTHON_EXE, "-m", "streamlit", "run", "dashboard/app.py", "--server.port", "8501", "--server.headless", "true"],
-        cwd=str(PROJECT_ROOT)
+        [
+            PYTHON_EXE, "-m", "streamlit", "run", "dashboard/app.py",
+            "--server.address", "127.0.0.1",
+            "--server.port", "8501",
+            "--server.headless", "true",
+        ],
+        cwd=str(PROJECT_ROOT),
     )
 
     try:
@@ -108,24 +119,22 @@ def main():
     parser = argparse.ArgumentParser(description="Pre-Encryption Ransomware Defense CLI Runner")
     parser.add_argument(
         "action",
-        choices=["train", "test", "backend", "dashboard", "all"],
+        choices=["train", "train-lstm", "test", "backend", "dashboard", "all"],
         default="all",
         nargs="?",
-        help="Action to execute (default: all)"
+        help="Action to execute (default: all)",
     )
-
     args = parser.parse_args()
 
-    if args.action == "train":
-        run_train()
-    elif args.action == "test":
-        run_tests()
-    elif args.action == "backend":
-        run_backend()
-    elif args.action == "dashboard":
-        run_dashboard()
-    elif args.action == "all":
-        run_all()
+    actions = {
+        "train": run_train,
+        "train-lstm": run_train_lstm,
+        "test": run_tests,
+        "backend": run_backend,
+        "dashboard": run_dashboard,
+        "all": run_all,
+    }
+    actions[args.action]()
 
 
 if __name__ == "__main__":

@@ -15,6 +15,11 @@ class StatusResponse(BaseModel):
     detection_window_sec: float
     app_name: str
     version: str
+    active_model: str = "ensemble"
+    lstm_available: bool = False
+    rf_available: bool = True
+    window_fill: int = 0
+    sequence_length: int = 20
 
 
 class RiskHistoryItem(BaseModel):
@@ -23,6 +28,10 @@ class RiskHistoryItem(BaseModel):
     threat_level: str
     prediction: str
     event_count: int
+    model_name: str = "random_forest"
+    lstm_probability: Optional[float] = None
+    rf_probability: Optional[float] = None
+    window_ready: bool = True
 
 
 class RiskResponse(BaseModel):
@@ -34,6 +43,24 @@ class RiskResponse(BaseModel):
     features: Dict[str, float]
     window_event_count: int
     history: List[RiskHistoryItem] = []
+    model_name: str = "random_forest"
+    requested_model: str = "ensemble"
+    fallback_used: bool = False
+    window_ready: bool = True
+    window_fill: int = 0
+    sequence_length: int = 20
+    data_source: str = "live_monitor"
+    attribution_scope: str = "monitored_dir"
+    lstm_probability: Optional[float] = None
+    rf_probability: Optional[float] = None
+
+
+class ModelSelectRequest(BaseModel):
+    model: str = Field(..., description="One of: 'ensemble', 'lstm', 'random_forest'")
+
+
+class ReplayRequest(BaseModel):
+    profile: str = Field(..., description="Held-out synthetic profile name, e.g. 'backup_archive' or 'stealthy_slow'")
 
 
 class DirectoryRequest(BaseModel):
@@ -68,6 +95,10 @@ class DetectionItem(BaseModel):
     associated_process: str
     associated_pid: int
     mitigation_action: str
+    model_name: str = "random_forest"
+    window_ready: bool = True
+    data_source: str = "live_monitor"
+    severity: str = "LOW"
 
 
 class ProcessItem(BaseModel):
@@ -84,6 +115,7 @@ class StatisticsResponse(BaseModel):
     suspicious_events: int
     by_type: Dict[str, int]
     by_extension: Dict[str, int]
+    detections_by_model: Dict[str, int] = {}
 
 
 class GenericResponse(BaseModel):
